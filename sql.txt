@@ -1,0 +1,39 @@
+CREATE DATABASE hw_03;
+USE hw_03;
+
+-- TASK 01
+SELECT * FROM products;
+SELECT name, phone FROM shippers;
+
+-- TASK 02
+SELECT
+    ROUND(AVG(price), 1) AS avg_price,
+    MAX(price) AS max_price,
+    MIN(price) AS min_price
+FROM
+    products;
+
+-- TASK 03
+SELECT DISTINCT
+    category_id, price
+FROM
+    products
+ORDER BY price DESC
+LIMIT 10;
+
+-- TASK 04
+SELECT
+    COUNT(*) AS product_count
+FROM
+    products
+WHERE
+    price >= 20 AND price <= 100;
+
+-- TASK 05
+SELECT
+    supplier_id,
+    COUNT(*) AS product_count,
+    ROUND(AVG(price), 1) AS avg_price
+FROM
+    products
+GROUP BY supplier_id;
